@@ -41,7 +41,17 @@ and needs further review.
 | Persistence / Defense Evasion | Hijack Execution Flow: DLL Side-Loading | T1574.002 | Stealer loading method named in the rule |
 | Command and Control | Ingress Tool Transfer | T1105 | Payload download, from alert mapping |
 
+## Timeline
+| Time | Event | Source |
+|---|---|---|
+| 2025-03-13 09:44 (+03:00) | SOC338 alert triggered | SIEM alert |
+| 2025-03-13 12:14:00 | Phishing email dated and marked "Allowed" | Email Security (screenshot 01) |
+| 2025-03-13 12:14:32 | Mail server 172.16.20.3 received the email from 132.232.40.201 on port 25 | Exchange log (screenshot 03) |
+| 2025-03-14 01:56:08 | Host 172.16.17.216 connected to 132.232.40.201 on port 443, HTTP 200 OK | Proxy log (screenshots 04, 05) |
+| Not recorded | Host contained | Endpoint Security (screenshot 06) |
+
 Note: the alert time is earlier than the email delivery time. The platform's timestamps are inconsistent here (possibly a timezone offset in the simulation), so I list the times as shown without adjusting them.
+
 
 ## Evidence
 Screenshots are in this folder, numbered 01 to 07.
