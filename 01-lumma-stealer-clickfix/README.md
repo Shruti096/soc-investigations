@@ -86,6 +86,36 @@ action even though stolen data is not confirmed.
 - Next steps: check process and browser history, review outbound traffic
   after 01:56:08, reset Dylan's passwords
 
+## Indicators of Compromise (IOCs)
+
+| Type | Value | Source |
+|---|---|---|
+| Domain | windows-update[.]site | Email sender, VirusTotal (screenshots 01, 07) |
+| URL | hxxps://windows-update[.]site/ | VirusTotal (screenshot 07) |
+| Email address | update@windows-update[.]site | Email header (screenshot 01) |
+| IP address | 132.232.40.201 | Sender IP and proxy log destination (screenshots 01, 04) |
+| Email subject | Upgrade your system to Windows 11 Pro for FREE | Email header (screenshot 01) |
+
+Affected assets (not IOCs): host Dylan (172.16.17.216), user dylan@letsdefend.io
+
+## Response
+
+**Actions taken**
+- Host Dylan was contained (screenshot 06)
+- The phishing email was deleted from the mailbox
+
+**Recommended next steps (not done in the simulation)**
+- Block windows-update[.]site and 132.232.40.201 at the proxy and firewall
+- Reset Dylan's passwords and revoke active sessions
+- Check the host for the stealer and for persistence before reconnecting it
+- Search other mailboxes for the same sender and subject
+
+## Detection Ideas
+
+- Alert on email from newly registered or lookalike "windows-update" style domains
+- Alert when a user's host connects to the same IP that sent a recent phishing email
+- Alert on PowerShell or mshta launched shortly after the Run dialog is used
+
 ## Evidence
 Screenshots are in this folder, numbered 01 to 07.
 
