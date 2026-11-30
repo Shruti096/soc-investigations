@@ -52,6 +52,39 @@ and needs further review.
 
 Note: the alert time is earlier than the email delivery time. The platform's timestamps are inconsistent here (possibly a timezone offset in the simulation), so I list the times as shown without adjusting them.
 
+## Investigation
+
+### 1. Email analysis
+A phishing email titled "Upgrade your system to Windows 11 Pro for FREE" was sent to dylan@letsdefend.io from update@windows-update[.]site. It looked like a Microsoft page and was linked to a fake Windows update site. The email contains the instructions that tells the user to press Win+R, then Ctrl+V, then Enter
+(screenshot 02). This is the ClickFix technique: Normally the page puts a malicious command in the clipboard and the user runs it without knowing. If the user followed these steps, Lumma Stealer could be installed and the data on the device would be at risk.
+
+### 2. Was the email delivered?
+Yes. The Exchange log shows the mail server received the email on 2025-03-13 at 12:14:32, and it was "Allowed" by Email security (screenshots 01, 03).
+On 2025-03-14 at 01:56:08, the proxy log shows Dylan's host (172.16.17.216) connected to 132.232.40.201 on port 443 and got HTTP 200 OK (screenshots 04, 05). This is the same IP that sent the email. It shows the connection worked, but not what was on the page.
+
+### 3. URL reputation
+I checked https://windows-update[.]site/ on VirusTotal in November 2026.
+15 of 93 vendors flagged it as malicious, malware or phishing (screenshot 07). This is a re-check made after the original case, because the platform's threat intel data for 2025 was not available.
+
+### 4. Did the user interact with it?
+The host connected to the sender's IP and got 200 OK, so the user most likely opened the link, but I have no log that proves a data leak. The proxy log shows the host connected to the sender's IP and got 200 OK, which was enough reason to contain the device and investigate further.
+
+### 5. Why this is a True Positive
+- The domain is a lookalike of Windows Update and the email used a "free upgrade" lure to get user to click
+- The email contained ClickFix instructions
+- The email was delivered to the user
+- The host connected to the sender's IP and got 200 OK
+- The domain is flagged by multiple security vendors
+Together, these show a real threat that reached the user, so it needed
+action even though stolen data is not confirmed.
+
+### Limitations
+- Threat intel data for 2025 was not available in the platform
+- No endpoint evidence (process list, terminal history) showing the
+  command was executed
+- No evidence of data leaving the host
+- Next steps: check process and browser history, review outbound traffic
+  after 01:56:08, reset Dylan's passwords
 
 ## Evidence
 Screenshots are in this folder, numbered 01 to 07.
